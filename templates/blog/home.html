@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Inicio - Blog{% endblock %}
+{% block content %}
+<h1>Publicaciones</h1>
+{% if posts %}
+  <ul class="list-group">
+  {% for p in posts %}
+    <li class="list-group-item">
+      <a href="{% url 'post_detail' p.pk %}">{{ p.titulo }}</a>
+      <small class="text-muted float-end">{{ p.creado }}</small>
+    </li>
+  {% endfor %}
+  </ul>
+{% else %}
+  <p>No hay posts aún.</p>
+{% endif %}
+{% endblock %}
